@@ -90,14 +90,20 @@ class WikipediaResearcher:
         if self._client is None:
             try:
                 import wikipedia
-            except ImportError as exc:  # pragma: no cover - depends on installation
+            except ImportError as exc:
                 raise ResearchError(
-                    "The Wikipedia package is not installed. Run: python -m pip install -e ."
+                    "The Wikipedia package is not installed."
+                    "Run: python -m pip install -e."
                 ) from exc
-            # Be polite to Wikimedia and reduce avoidable timeout responses.
+            #Configure Wikipedia API access.
             wikipedia.set_lang("en")
+            wikipedia.set_user_agent(
+                "ORBIT/1.1 (https://github.com/Aakira14/orbit-wikipedia-research-explorer)"
+            )
             wikipedia.set_rate_limiting(True)
+
             self._client = wikipedia
+
         return self._client
 
     def search(self, query: str, limit: int = 7) -> list[dict[str, Any]]:

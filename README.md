@@ -51,6 +51,11 @@ python -m orbit serve
 
 5. Open **http://127.0.0.1:8765** in your browser. Keep the terminal running while you use ORBIT.
 
+
+## Deploy on Vercel
+
+ORBIT includes a Vercel-compatible FastAPI entrypoint in the repository-root `app.py`. Import the GitHub repository into Vercel and deploy from the repository root; do not configure a persistent start command. See [VERCEL_DEPLOY.md](VERCEL_DEPLOY.md) for the complete setup and verification steps. The original local server (`python -m orbit serve`) still works independently.
+
 ## Search from the terminal
 
 ```powershell

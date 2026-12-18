@@ -1,2 +1,3 @@
 # Main runtime dependency. Also installed automatically by: python -m pip install -e .
 wikipedia==1.4.0
+fastapi>=0.115,<1.0
