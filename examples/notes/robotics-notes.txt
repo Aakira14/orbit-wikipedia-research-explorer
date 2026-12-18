@@ -1,0 +1,7 @@
+ROBOTICS NOTES
+
+Robotics combines mechanical design, electronics, control theory, and software. A robot often contains sensors that observe the environment, a controller that processes measurements, and actuators that create movement.
+
+A feedback control system compares a desired state with a measured state. The difference is called the error signal. A controller uses that error to decide how to adjust the system. PID controllers combine proportional, integral, and derivative terms.
+
+Autonomous robots may use mapping, localization, path planning, and obstacle avoidance. Reliable robotics software needs simulation, hardware testing, and careful handling of sensor uncertainty.

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orbit-personal-search"
+version = "1.1.0"
+description = "A Wikipedia-powered research explorer built with Python, with an optional local document search engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "ORBIT contributors"}]
+keywords = ["wikipedia", "research", "encyclopedia", "python", "document-search"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing :: Indexing",
+]
+
+dependencies = ["wikipedia==1.4.0"]
+
+[project.scripts]
+orbit = "orbit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["orbit*"]
+
+[tool.setuptools.package-data]
+orbit = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

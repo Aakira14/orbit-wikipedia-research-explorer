@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="ORBIT is a Wikipedia-powered research explorer built with Python.">
+  <title>ORBIT — Explore Knowledge</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="ORBIT home">
+        <span class="brand-symbol"><i></i><b></b><em></em></span>
+        <span class="brand-type"><strong>ORBIT</strong><small>KNOWLEDGE EXPLORER</small></span>
+      </a>
+      <div class="side-heading">DISCOVER</div>
+      <a class="side-link selected" href="/"><span class="nav-icon">⌕</span><span>Explore Wikipedia</span><kbd>⌘ K</kbd></a>
+      <div class="side-note"><span class="live-dot"></span><div><b>LIVE KNOWLEDGE</b><small>Connected to Wikipedia</small></div></div>
+      <div class="sidebar-bottom">
+        <div class="mini-orbit">◎</div>
+        <div><b>Curiosity has no limits.</b><p>Search a subject, follow the sources, and keep learning.</p></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumb">ORBIT <span>/</span> <b>RESEARCH</b></div>
+        <div class="topbar-right"><span class="source-status"><i></i> WIKIPEDIA SOURCE</span><span class="version">v1.1.0</span></div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow"><span></span> A UNIVERSE OF KNOWLEDGE</div>
+        <h1>Explore beyond<br>what you <em>know.</em></h1>
+        <p class="hero-copy">Search a topic and discover encyclopedia articles, clear summaries, and the original source pages — all in one focused research space.</p>
+        <form class="search-panel" id="search-form">
+          <span class="search-icon">⌕</span>
+          <input id="query" type="search" autocomplete="off" maxlength="160" placeholder="Search quantum computing, robotics, black holes…" aria-label="Search Wikipedia topics">
+          <button id="search-button" type="submit">Explore <span>↗</span></button>
+          <div class="search-foot"><span><i></i> POWERED BY WIKIPEDIA</span><span>PRESS ENTER TO SEARCH <kbd>↵</kbd></span></div>
+        </form>
+        <div class="suggestions"><span>START WITH</span>
+          <button data-query="Artificial intelligence">Artificial intelligence</button>
+          <button data-query="Quantum computing">Quantum computing</button>
+          <button data-query="Robotics">Robotics</button>
+          <button data-query="Space exploration">Space exploration</button>
+        </div>
+      </section>
+
+      <section class="results-section" aria-live="polite">
+        <div class="results-header"><div><div class="section-label">THE KNOWLEDGE FEED</div><h2 id="results-heading">A good question starts anywhere.</h2><p id="results-subtitle">Search for a subject to discover related articles.</p></div><span id="result-count" class="result-count">READY TO EXPLORE</span></div>
+        <div id="results" class="results-grid">
+          <div class="welcome-card"><div class="welcome-icon"><span>✳</span><i></i><b></b></div><strong>Your next rabbit hole awaits.</strong><p>Try a topic above. ORBIT will find relevant Wikipedia pages and bring their summaries into this space.</p></div>
+        </div>
+      </section>
+
+      <section class="how-panel">
+        <div class="how-intro"><div class="section-label">BUILT TO EXPLORE</div><h3>From question to understanding.</h3><p>ORBIT uses Python and the Wikipedia library to retrieve article summaries and page content. You can open a readable article view or continue to the original source.</p></div>
+        <div class="how-steps"><div><span>01</span><b>SEARCH</b><small>Find related topics</small></div><i>→</i><div><span>02</span><b>DISCOVER</b><small>Read quick summaries</small></div><i>→</i><div><span>03</span><b>DEEP DIVE</b><small>Explore full articles</small></div></div>
+      </section>
+      <footer><span>ORBIT <b>·</b> BUILT FOR CURIOUS MINDS</span><span>CONTENT SOURCE: WIKIPEDIA <b>↗</b></span></footer>
+    </main>
+  </div>
+
+  <div class="reader-backdrop" id="reader-backdrop" hidden>
+    <section class="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+      <header class="reader-top"><div class="reader-brand"><span class="reader-mark">◎</span><span>ORBIT <small>ARTICLE READER</small></span></div><button id="close-reader" class="close-reader" aria-label="Close article">×</button></header>
+      <div id="reader-content" class="reader-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

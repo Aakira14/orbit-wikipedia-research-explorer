@@ -1,0 +1,11 @@
+{
+  "title": "Machine Learning Basics",
+  "topics": [
+    "Machine learning",
+    "training data",
+    "features and labels",
+    "model evaluation",
+    "overfitting and generalization"
+  ],
+  "summary": "Machine learning systems identify patterns in data and use those patterns to make predictions or decisions. A careful workflow separates training, validation, and test data."
+}
